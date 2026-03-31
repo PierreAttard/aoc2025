@@ -1,5 +1,5 @@
 use crate::dial::parse_dial::RowDial;
-use crate::dial::cumul_dial::CumulDial;
+use crate::dial::cumul_dial::{Counter, CumulDial};
 
 mod reader;
 mod dial;
@@ -17,60 +17,12 @@ async fn main() {
         .map(|row_dial| row_dial.parse_move())
         .collect();
     let cumul_dial = CumulDial::default_new(0);
+    let mut counter: Counter = Counter::new(0);
     let vec_cumul: Vec<i64> = vec_move.iter().scan(50i64, |acc, m| {
-        *acc = cumul_dial.add_int(*acc, *m);
+        *acc = cumul_dial.add_int(*acc, *m, &mut counter);
         Some(*acc)
     }).collect();
     let size = vec_cumul.iter().filter(|c| **c == 0).count();
 
-
-    println!("{:#?}", &vec_move[100..120]);
-    println!("{:#?}", &vec_cumul[100..120]);
-    println!("{:#?}", size)
-    // println!("{:#?}", result);
+    println!("{:#?}", counter.get_count());
 }
-
-/*
-R38 88
-R2  90
-L2  88
-R25 13
-R15 28
-R9  37
-L40 97
-R37 34
-L11 23
-L16 7
-L46 61
-R27 38
-L22 16
-R36 52 13
-L14 38
-L39 99
-L43
-R22
-L30
-R49
-R38
-R38
-R3
-L15
-R40
-R19
-R42
-R36
-L7
-R41
-R3
-R48
-L12
-R11
-L8
-R14
-R11
-R50
-L27
-L50
-R6
-
- */
