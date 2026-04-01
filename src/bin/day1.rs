@@ -1,14 +1,12 @@
-use crate::dial::parse_dial::RowDial;
-use crate::dial::cumul_dial::{Counter, CumulDial};
+use aoc2025::dial::parse_dial::RowDial;
+use aoc2025::dial::cumul_dial::{Counter, CumulDial};
 
-mod reader;
-mod dial;
 
 #[tokio::main]
 async fn main() {
     println!("Hello, world!");
     let url: &str = "https://adventofcode.com/2025/day/1/input";
-    let result = reader::reader_url::load_url(&url).await;
+    let result = aoc2025::reader::reader_url::load_url(&url).await;
     let result: String = result.expect("Error");
     let vec_row: Vec<RowDial> = result.split('\n').map(|s| RowDial::new(s.to_string())).collect();
     let vec_row: Vec<RowDial> = vec_row.into_iter().filter(|row_dial| row_dial.is_valid()).collect();

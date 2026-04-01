@@ -6,3 +6,12 @@ edition = "2024"
 [dependencies]
 reqwest = { version = "0.13.2", features = ["rustls", "cookies"] }
 tokio = { version = "1", features = ["full"] }
+
+
+[[bin]]
+name = "day1"
+path = "src/bin/day1.rs"
+
+[[bin]]
+name = "day2"
+path = "src/bin/day2.rs"
